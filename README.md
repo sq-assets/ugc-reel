@@ -4,8 +4,8 @@ A full-width strip of bordered 9:16 videos that drifts sideways, can pin while s
 
 Footer:
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sq-assets/ugc-reel@v1.0.0/effect.css">
-<script src="https://cdn.jsdelivr.net/gh/sq-assets/ugc-reel@v1.0.0/effect.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sq-assets/ugc-reel@v1.0.1/effect.css">
+<script src="https://cdn.jsdelivr.net/gh/sq-assets/ugc-reel@v1.0.1/effect.js"></script>
 ```
 Code Block:
 ```html

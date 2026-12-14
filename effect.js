@@ -96,6 +96,14 @@
       sec.parentNode.insertBefore(pinWrap, above || sec);
       if (above) { pinWrap.append(above); above.classList.add('ugc-pinned'); }
       pinWrap.append(sec); sec.classList.add('ugc-pinned');
+      // entering Edit mode: put the sections back exactly as Squarespace had them
+      const unpin = () => {
+        if (!pinWrap || !document.body.classList.contains('sqs-edit-mode-active')) return;
+        [above, sec].forEach(s => { if (!s) return; s.classList.remove('ugc-pinned'); s.style.removeProperty('padding-top'); s.style.removeProperty('--ugc-pin-top'); s.style.removeProperty('z-index'); });
+        pinWrap.replaceWith(...pinWrap.children); pinWrap = null; mo.disconnect();
+      };
+      const mo = new MutationObserver(unpin);
+      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
     }
     const io = new IntersectionObserver(es => es.forEach(e => {
       const v = e.target.querySelector('video');
